@@ -230,6 +230,7 @@ impl Default for PredictionConfig {
             enable_ewma_check: true,
             enable_trend_check: true,
             enable_swap_check: true,
+            instant_cpu_block_threshold_percent: 90.0,
         }
     }
 }

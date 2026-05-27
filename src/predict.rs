@@ -53,12 +53,16 @@ pub fn predict_can_start_process(input: &PredictionInputModel) -> PredictionResu
         None
     };
 
-    let cpu_base = choose_cpu_base(
+    let (cpu_base, cpu_base_reason) = choose_cpu_base(
         input.current.cpu_usage_percent,
         cpu_ewma,
         cpu_percentile_value,
         config.instant_cpu_block_threshold_percent
     );
+
+    if let Some(reason) = cpu_base_reason {
+        reasons.push(reason);
+    }
 
     let memory_usage_base = choose_memory_usage_base(
         input.current.memory_usage_percent,
@@ -156,8 +160,8 @@ pub fn predict_can_start_process(input: &PredictionInputModel) -> PredictionResu
         projected_memory_available_mb,
         cpu_ewma,
         memory_usage_ewma,
-        cpu_percentile_value,
-        memory_available_percentile_value,
+        cpu_p95: cpu_percentile_value,
+        memory_available_p5: memory_available_percentile_value,
         cpu_trend_percent,
         memory_available_drop_mb,
         reasons,

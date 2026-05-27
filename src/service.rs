@@ -122,7 +122,7 @@ pub(crate) fn average(values: &[f64]) -> Option<f64> {
 }
 
 /// EWMA、分位数中选择 CPU 基准值（取最大值）。
-fn choose_cpu_base(
+pub(crate) fn choose_cpu_base(
     current_cpu: f64,
     cpu_ewma: Option<f64>,
     cpu_percentile_value: Option<f64>,
